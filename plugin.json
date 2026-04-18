@@ -1,0 +1,48 @@
+{
+  "name": "Samsaadhanii Sanskrit",
+  "hubId": "samsaadhanii-agent",
+  "active": true,
+  "version": "1.0.0",
+  "description": "Query the Samsaadhanii Sanskrit Computational Linguistics API (University of Hyderabad) to generate noun declension tables, verb conjugation tables, and sandhi (word joining) results.",
+  "author": "samsaadhanii-agent",
+  "license": "MIT",
+  "examples": [
+    {
+      "prompt": "Give me the declension forms of देव",
+      "call": "{\"operation\": \"noun\", \"word\": \"देव\", \"gender\": \"masculine\"}"
+    },
+    {
+      "prompt": "Conjugate the Sanskrit verb गम् in present tense",
+      "call": "{\"operation\": \"verb\", \"word\": \"gam1_gamLz_BvAxiH_gawO\", \"prayoga\": \"karwari-parasmEpaxI\"}"
+    },
+    {
+      "prompt": "Apply sandhi to join रामः and आलयः",
+      "call": "{\"operation\": \"sandhi\", \"word1\": \"रामः\", \"word2\": \"आलयः\"}"
+    }
+  ],
+  "entrypoint": {
+    "file": "handler.js",
+    "params": {
+      "operation": {
+        "description": "The operation to perform: 'noun' for declension table, 'verb' for conjugation table, 'sandhi' for joining two words",
+        "type": "string"
+      },
+      "word": {
+        "description": "For noun/verb: the Sanskrit word or dhatu in Devanagari (for noun) or WX verb code (for verb). For sandhi: the first word in Devanagari.",
+        "type": "string"
+      },
+      "gender": {
+        "description": "For noun only: 'masculine', 'feminine', or 'neuter'",
+        "type": "string"
+      },
+      "word2": {
+        "description": "For sandhi only: the second word in Devanagari",
+        "type": "string"
+      },
+      "prayoga": {
+        "description": "For verb only: voice+pada. Use 'karwari-parasmEpaxI' (default), 'karwari-AwmanepaxI', or 'karmaNi'",
+        "type": "string"
+      }
+    }
+  }
+}
